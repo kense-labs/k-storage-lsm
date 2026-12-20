@@ -1,7 +1,7 @@
 namespace storage_lsm;
 
 import std;
-import .internal.core;
+import .internal.storage_lsm_core;
 
 struct LsmLevels {
     state: i64[3] = [0; 3],
@@ -27,7 +27,7 @@ fn lookup_level(lsm: LsmLevels&, max_level: i64) -> LsmLookup {
     }
     for lv in 0..(max_level + 1) {
         let st = lsm.state[lv];
-        if !core::valid_state(st) {
+        if !storage_lsm_core::valid_state(st) {
             return LsmLookup { ok: false, rc: 1, level: -1, value: 0 };
         }
         if st == 1 {

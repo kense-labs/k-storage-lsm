@@ -1,4 +1,4 @@
-namespace core;
+namespace storage_lsm_core;
 
 import std;
 
