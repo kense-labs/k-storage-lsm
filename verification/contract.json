@@ -1,0 +1,8 @@
+{
+  "scope": "LSM 分层查找引擎，从 L0 到 L2 由新到旧检索，遇墓碑立即终止并返回不存在，绝不穿透泄露旧层已删除值。",
+  "domain": "L0/L1/L2 三层状态(空/值/墓碑)全部 27 种组合与非法键测试共 36 组查找。",
+  "mutant": [
+    "        if st == 2 { return LsmLookup { ok: false, rc: 2, level: lv, value: 0 }; }",
+    "        if st == 2 { continue; }"
+  ]
+}
