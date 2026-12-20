@@ -1,6 +1,6 @@
 # k-storage-lsm
 
-K0666 · 分层合并引擎 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0666 · 分层合并引擎 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 LSM 分层查找引擎，从 L0 到 L2 由新到旧检索，遇墓碑立即终止并返回不存在，绝不穿透泄露旧层已删除值。
 
@@ -11,7 +11,7 @@ LSM 分层查找引擎，从 L0 到 L2 由新到旧检索，遇墓碑立即终�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import storage_lsm;`：
 
 ```sh
-k add kense-labs/k-storage-lsm --version "^0.1.0"
+k add kense-labs/k-storage-lsm --version "^0.1.1"
 k lock
 k audit
 ```
