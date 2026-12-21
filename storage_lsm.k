@@ -15,13 +15,13 @@ struct LsmLookup {
     value: i64  = 0,
 }
 
-fn lsm_diagnostic(rc: i64) -> const u8[:] {
+inline fn lsm_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid level entry state"; }
     return "key not found or shadowed by tombstone";
 }
 
-fn lookup_level(lsm: LsmLevels&, max_level: i64) -> LsmLookup {
+inline fn lookup_level(lsm: LsmLevels&, max_level: i64) -> LsmLookup {
     if max_level < 0 || max_level >= 3 {
         return LsmLookup { ok: false, rc: 1, level: -1, value: 0 };
     }
